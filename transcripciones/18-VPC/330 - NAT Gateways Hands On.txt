@@ -1,0 +1,45 @@
+Okay.
+So now that my NAT instance is stopped or terminated, we do not have access to the internet.
+So if I do curl example.com, this is not going to work.
+Okay.
+So let's fix this and go ahead with NATs Gateway.
+So first let me refresh this private route table.
+And as we can see now, this destination targeting this ENI is a black hole and black hole means that this rule is not active anymore.
+Why?
+Because where we have stopped our NAT instance and therefore obviously this route does not lead to anything.
+So this is why also it's really good to use managed services and not NAT instances.
+So we are going to create a NAT Gateway and I'll call it DemoNATGW.
+Now, we need to use a subnet for the NAT Gateway to be in so for high availability, we need to use multiple subnets.
+But right now we'll start with one PublicSubnetA and the connectivity type is going to be public.
+And then we need to allocate an elastic IP to this NAT gateway.
+So let's allocate one.
+Okay.
+This elastic IP has been allocated, and then we'll just click on create NAT gateway.
+So this NAT gateway has been created.
+So while the NAT gateway is being created, what I can do is edit my route table.
+So I will go back into my route table, look at my private route table, and then I will edit them.
+So let's edit the routes in it.
+And this route that was a black hole obviously we don't need it anymore.
+So instead we want to send internet traffic out to a NAT Gateway and we'll use the demo NAT gateway we've created from before.
+So let's save this.
+So now we don't have black holes.
+We have two active rules and one of them is sending it to our NAT Gateway.
+Now it can take a little bit of time for a NAT Gateway to be active, as you can see, the state is still pending.
+So what I'm going to do is pause the videos and get back to you when this is done.
+And here we go, it is active.
+And so let's go back into our EC2 instance.
+This one, yes, I'm still connected.
+This is perfect.
+So if I do curl google.com, then it's working and ping google.com, it's working as well.
+So the NAT Gateway is active and our EC2 instance is sending traffic into it.
+And we didn't have to specify any security group rules.
+We didn't have to specify many things just to create this NAT Gateway, assign it into a subnet and then edit the route table.
+And here we go.
+My instance in this private subnet can get access to the internet.
+That means that, for example, we can do sudo yum, and then updates, for example, our operating system, without making this instance public, which is really good.
+So just to finish, we have created one NAT Gateway in one specific availability zone, but we could create a second NAT Gateway in another availability zones, and then edit the route tables to make it highly available.
+Now, this is not something we're going to do in this lecture, but remember the architecture diagram from before.
+Again, if you wanted to make it a highly available setup, you would need to set up multiple NAT Gateways for being able to resist a disaster affecting an entire AZ.
+So that's it for this lecture.
+I hope you liked it.
+And I will see you in the next lecture.

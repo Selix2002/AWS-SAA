@@ -19,3 +19,9 @@ Ultimate AWS Certified Solutions Architect Associate 2026.htm
 *.out
 *.synctex.gz
 *.toc
+
+# Transcripciones de Udemy (contenido del curso, no publicar)
+/transcripciones-udemy
+udemy-transcripciones*.json
+/test
+/scripts

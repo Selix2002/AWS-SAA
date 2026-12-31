@@ -1,0 +1,47 @@
+So now that we talked about NAT instances, let's look at NAT Gateways.
+So NAT Gateways are much better.
+They're AWS-managed NAT instances obviously, and they have a higher bandwidth.
+There is high availability you can do into it, and there is no administration.
+So you're going to pay per hour of usage and bandwidth for the NATGW and the NATGW will be created in a specific AZ and it will inherit an Elastic IP.
+Now it cannot be used with an EC2 instance within the same subnet, okay.
+So the NAT gateway can only be helpful if accessed from another subnet.
+So we're going to create a NAT gateway in a public subnet and connect it to instances in a private subnet.
+Now, the routes, how it works is that it goes from the private subnet to the NAT gateway to the internet gateway.
+So NAT gateway can not work without an internet gateway.
+Now the bandwidth is 5 gigabits per second, automatically scaling up to 100 gigabits per second, and you don't need to manage any security groups it's not required.
+So that means that we don't need to think about which ports you enable to make the connectivity work.
+So the way it works is that right now we have this setup, okay.
+With a private instance and a private subnet, and it can not access the internet.
+So we're going to create a NAT gateway in the public subnet.
+And the NATGW, because it will be deployed in the public subnet.
+And the public subnet is already connected to the internet gateway.
+Then, the NATGW will have internet connectivity.
+And then we're going to edit the routes of the private subnet.
+And by editing them, we are going to be able to connect our EC2 instance into our NAT gateway.
+So now let's talk about high availability and NAT gateways.
+So the NAT gateway is resilience only within a single availability zone.
+So it's going to be redundant within a single AZ, but in case an AZ go down, you need to have multiple NAT gateways and multiple AZ to have a fault tolerance.
+So the way it works is like this.
+So currently we have one NAT gateway and it's in one specific AZ, we're going to create a second NAT gateway in the second AZ so this way, you can see each network traffic is confined into an AZ.
+And so that if there is an AZ that goes down, okay, this whole AZ happens to be going down.
+Then we'll still have the AZ B working because a NAT gateway in AZ B as well exists.
+And there's no need to connect the AZs together through the route tables, because well, if an AZ goes down, then all the EC2 instances in that AZ are also currently unaccessible.
+So now let's just talk about the difference between NAT gateway and NAT instances, but it should be quite obvious.
+So the NAT gateway is highly available within a specific AZ.
+And if you want to get high availability across AZ, you need to create another one in another AZ.
+Whereas in NAT instance, you need to have a script to manage failover between NAT instances and manage them overall.
+The bandwidth is up to 100 gigabits per second, per NAT gateway.
+And for NAT instance, well, it depends on the EC2 instance type that you have, but the higher instance type, the more throughput you're going to have, the maintenance is obviously a managed service for NAT Gateway, whereas it's managed by you.
+For the NAT instance, we need to make sure you have the software the OS patches and so on.
+The cost is a per hour cost plus amount of data transfer for the NAT gateway.
+Whereas for the NAT instance, it's per hour for the EC2 instance, which is going to be dependent, obviously on the EC2 instance type and size.
+And also you're going to pay for network dollar that goes through the EC2 instance out to the internet.
+Okay.
+Now the NATGW has a public IPv4 and a private IPv4, so this is good.
+The same, for NAT instance, now security groups are not used for NAT gateway, which is actually a good thing because, well, you don't need to manage one more thing.
+Whereas for NAT instance, you need to set up your security groups, and make sure they're tight and working for the right ports.
+And the NAT gateway can not be used as a bastion host.
+Whereas the NAT instance could be used as a bastion host if we wanted to, there's a lot more differences between these two things.
+And there's a link right here, but from an exam perspective, this should be enough to answer any questions into choosing a NAT gateway versus a NAT instance.
+So that's it for this lecture I hope you liked it.
+And I will see you in the next lecture.

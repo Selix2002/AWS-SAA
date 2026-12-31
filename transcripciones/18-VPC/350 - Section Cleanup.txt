@@ -1,0 +1,44 @@
+We've done a lot in this section.
+And we've created a lot of things that can cost us a lot of money if we leave them running.
+So, first of all, for the EC2 instances, make sure to terminate them or to stop them.
+I will stop them because I may need to get back to them for more demos, obviously, but you, I would recommend on terminating everything.
+Okay.
+Other things that can cost you money are going to be around your VPC.
+So let's have a look at what is created.
+So we cannot delete the VPC right away.
+We will need to delete the subnets and delete the first route table.
+There's an internet gateway.
+We need to detach and delete.
+The egress only internet gateway.
+Again, we can delete it and detach it.
+Elastic IP is very, very, very important.
+So we did create an elastic IP that was attached, remember, to our NAT gateway.
+Okay.
+NAT gateway ID.
+So it's attached to it.
+So once you delete the NAT gateway ID, please make sure to also remove the elastic IP.
+We did create some VPC endpoints.
+So remember to delete these endpoints because they can cost you money over time.
+There's definitely a per hour fee.
+We didn't create any endpoint services in the end.
+NAT gateway, again, we can delete it and then release the elastic IP, and then any peering connection, you can delete it as well before you can remove that VPC altogether.
+Network ACLs, again, make sure you remove the NACLs if need be, but they won't cost you any money.
+And the rest is good.
+So please make sure to delete and clean everything up.
+Otherwise you may have a funky surprise in the end of the month.
+And again, the best way for you to really look at your bill in AWS is to go to your billing dashboard, look at the bill.
+So you can see how there's some bill from me over the virtual private cloud.
+Okay.
+And so to just address that bill, what I need to do is go to bills, go to my month.
+And then in here I'm able to see, hey, that there is elastic compute cloud has been working and cost me 1.25.
+So the NAT gateway is actually going to cost me, cost me $1.25 already.
+So it's good to know.
+And then if I scroll down Route 53 did cost me some money, of course.
+So again, I forgot, but go into Route 53 and delete that hosted zone.
+This is costing you 50 cents per month to have a hosted zone.
+And then for your VPC, let's have a look at what costs.
+So the VPC Reachability Analyzer did cost me some money as well.
+Okay.
+So that's it for this lecture.
+I hope you liked it.
+And I will see you in the next lecture.

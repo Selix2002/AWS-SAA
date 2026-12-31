@@ -1,0 +1,42 @@
+Okay, so if we look at common network topologies in AWS it can become quite complicated.
+For example, you have many VPC and you want to peer them together, then you want to establish some VPN connections and Direct Connect, and then you have a Direct Connect gateway to connect to multiple VPC at a time, and this can become very, very complicated in terms of network topology.
+So, AWS came up with the Transit Gateway to solve that problem, and you're going to have a transitive peering connection between thousands of VPCs, your on-premises data center, your site-to-site VPN, Direct Connect, in a hub-and-spoke star connection.
+So let's have a diagram.
+We have Transit Gateway in the center and you can connect multiple VPCs through the Transit Gateway.
+So in this example, we don't need to peer the VPCs together, they are connected transitively through the Transit Gateway.
+So in this example, all the VPCs can talk to each other.
+But also, you can connect a Direct Connect gateway to the Transit Gateway, such as you have a Direct Connect connection directly in to many different VPC.
+Or if you are preferring site-to-site VPN and VPN connections, you can connect your customer gateway and your VPN connection into your Transit Gateway.
+Again, one more time, giving you access to all these VPC as part of the Transit Gateway.
+So this really solves some network problems.
+It's a regional resource and it can work cross-region, and you can share your Transit Gateway across accounts by using the Resource Access Manager.
+You can also peer transit gateways across region.
+So, how do you define who can talk to what?
+Well, you need to create route tables for your Transit Gateway to limit which VPC can talk to another, which connections have access to each other and so on.
+So, you get full control over the routing of all the traffic within the Transit Gateway to give you network security.
+So, as I said, it works with Direct Connect gateway and VPN connections, and it is the only service in AWS that supports IP multicast, so if you see IP multicast at the exam, just know that it is Transit Gateway you have to use.
+So, another use case for Transit Gateway is to increase the bandwidth of your site-to-site VPN connection using ECMP.
+So, it's quite technical but the question can come up in the exam.
+So, ECMP means equal-cost multi-path routing.
+It's a routing strategy to allow to forward a packet over multiple best paths.
+And the use case, as I said, is to create multiple site-to-site VPN connections to increase the bandwidth of your connection to AWS using a site-to-site VPN.
+So, let's take this example where we have a Transit Gateway and we have four VPCs attached to our Transit Gateway, and we have a corporate data center that is connected using site-to-site VPN to a Transit Gateway.
+So when you establish a site-to-site VPN connection there are actually two tunnels, one going forward and one going back.
+When you are connecting a site-to-site VPN into a VPC directly, both these tunnels are used as part of one connection, but when using the Transit Gateway two tunnels can be used at a time, so this is why you see two lines in this diagram.
+But with Transit Gateway, you can have multiple site-to-site VPN so you can create a second site-to-site VPN attachment and into your Transit Gateway, so this creates four tunnels.
+And so, when you have four tunnels with site-to-site VPN, you are increasing the throughput of your connection which is something you cannot do if you were to connect your corporate data center directly into a VPC.
+So, if you do a VPN to a virtual private gateway, you get one tunnel, one connection into one VPC, and this connection gives you 1.25 gigabits per second as the maximum throughput, and you are limited.
+And in this case, a VPN connection is made of two tunnels.
+But if you are using a VPN into a Transit Gateway, you get one site-to-site VPN into many VPCs because they're all connected transitively to the same Transit Gateway.
+And also, one site-to-site VPN connection gives you 2.5 gigabits per second thanks to ECMP, because the two tunnels are going to be used through that strategy.
+But also, you can add more site-to-site VPN connections into a Transit Gateway, for example two or three, to double or triple your throughput through ECMP.
+So this is an exam question you need to know.
+Obviously when you do the setup, you're going to have to pay for each gigabyte of data going through the Transit Gateway, so there is an added cost to this performance optimization.
+Finally, you can share your Direct Connect connection between multiple accounts, again, using the Transit Gateway.
+How do we do this?
+Well, we're going to establish a Direct Connect connection between your corporate data center and a Direct Connect location, and then we're going to set up a Transit Gateway into both VPCs in two different accounts, okay?
+So this is something we can do with the Transit Gateway.
+And then, we connect the Direct Connect location into Direct Connect gateway and connect that gateway into the Transit Gateway.
+And what this just allowed us to do is to share a Direct Connect connection between multiple accounts and multiple VPC, which is very handy thanks to the Transit Gateway.
+Okay?
+So all these sort of architectures can come up in the exam so make sure you're familiar with understanding how they work, and that's it for me, I will see you in the next lecture.

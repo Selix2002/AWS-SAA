@@ -1,0 +1,27 @@
+So wherever you are in your AWS certification journey, I want to give you an overview of where you can go.
+So if you want to learn about business overall, there is the AWS AI Business Strategist certification.
+This one doesn't require any technical experience, but it's a good way to see how AI can help you and can be implemented within your company with processes, governance, security, and so on.
+The first, a bit more technical certifications are the foundational certifications.
+Here, no prior experience is needed and you have the Cloud Practitioner Foundational to get an overview of the AWS cloud and the AI Practitioner Foundational, here more driven of course on AI.
+Next we have the associate level certifications.
+So these are the ones that will help you get a stronger knowledge on the cloud and it's better to have IT experience or cloud experience.
+But again, I teach you everything you need to know, so no worries.
+So we have Solutions Architect Associate for Solutions Architect, Developer for Developers.
+I mean, the names are pretty exclusive, I would say.
+We have CloudOps Engineer, Data Engineer, and Machine Learning Engineer.
+They're all of similar difficulty, I would say.
+Then we have the Professional Certifications.
+These are advanced ones, so definitely do not take them as a first course.
+It's recommended to have at least two years of usage of the AWS Cloud.
+Of course, I teach you everything you know, but they are more detailed.
+So we have Solutions Architect Professional, DevOps Engineer Professional, and Generative AI Developer Professional.
+And finally, we have the specialty one.
+So there used to be more.
+Now there's only one left.
+We have the Security Specialty that is geared towards specialty.
+And it's a really cool one as well.
+All right.
+So now I hope you know where you should go on your next AWS certification journey.
+And if you get them all, by the way, you will get a golden jacket from AWS.
+So that's quite nice.
+Alright, I hope you liked it, and I will see you in your next certification!

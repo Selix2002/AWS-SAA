@@ -1,0 +1,32 @@
+So now let's talk about cache security for ElastiCache.
+The first one is that we have encryption transit between your clients and ElastiCache as a possibility.
+We have all the data encrypted at rest with KMS.
+And if you use Valkey or Redis OSS, then you have an AUTH token which is corresponding to a password so you can connect with a password to this technology, to this cache.
+Or you can use users and groups for role-based access control.
+Since Valkey 7.2 or Redis OSS 7 then you can connect to the cache using IAM authentication.
+So here IAM is going to be the one verifying your identity which is quite nice and fully AWS native.
+So you can use IAM roles to just connect to these caches in ElastiCache.
+But you still also have security groups to control the network.
+So to summarize, your client has an EC2 security group.
+Your cache also has a security group.
+You need to make sure that these two can communicate.
+And then that the cache security group mostly allows the EC2 security group in.
+And then we have encrypted connection between the two.
+And we have options for AUTH, RBAC, or IAM.
+Now, there are three kinds of patterns for loading data into ElastiCache.
+The number one is Lazy Loading, where all the read data is cached and data can become stale in the cache, Write Through, which is to add or update data in the cache whenever it is written to a database where there's no stale data, and using ElastiCache as a session store that we saw before and then we can expire a session using the time to live features.
+Now, caching is very hard and there's this very famous quote in computer science that "There are only two hard things in computer science: caching invalidation and naming things." So caching is a very complicated topic and give you a very high-level overview, but let's illustrate the lazy loading strategy here.
+So your application, if it has a cache hit in ElastiCache it gets the data from the cache, otherwise there's a cache miss, therefore, you read from the database and you write to the cache.
+This is something we've seen from before and it is called lazy loading because only when you don't have a cache hit, then you load the data into Amazon ElastiCache.
+So now let's talk about the use cases for Redis and there's one you need to know going to the exam.
+It is around creating a gaming leaderboard.
+So it is very complex.
+The idea is that you wanna say who is number one, who is number two, who is number three at any moment in time for your game.
+And so there is a feature in Redis called Sorted Sets which guarantees both uniqueness and element ordering.
+And each time an element is added it's going to be ranked in real time and then added in the correct order.
+The idea is that if you have a Redis cluster, you can create a real-time leaderboard with a number one, number two, and number three player in real-time and all the Redis cache will have the same leaderboard available.
+That means that your clients, when talking to your Amazon ElastiCache using Redis, they can have access to this real-time leaderboard and we don't need to program that feature application side.
+We can just leverage Redis with the sorted sets to get access to a real-time leaderboard.
+And this is yet again something that can come up in the exam, okay?
+So that's it for this lecture.
+I hope you liked it and I will see you in the next lecture.

@@ -1,0 +1,46 @@
+Now let's talk about CloudTrail.
+So CloudTrail is a way to get governance compliance and audit for your AWS account.
+And CloudTrail is enabled by default.
+This will allow you to get a history of all the events and API calls made within your AWS account, by the console by the SDK, the CLI other services on AWS and all these logs will be appearing in CloudTrail.
+Now, what you can do is that you can also put these logs from CloudTrail into CloudWatch Logs or Amazon S3.
+And you can create a trail to be applied to all regions or a single region, if you wanted to accumulate all these history of events accumulated across all the regions into one specific, for example, S3 bucket.
+And when we use CloudTrail, for example, we'll say someone went ahead and deleted something in AWS.
+For example, say that an EC2 instance was being terminated and you want to figure out who did it?
+Well, the answer is to look into CloudTrail because CloudTrail will have that API call in it and will be able to get to the bottom of it and understand who did what and when.
+So to summarize CloudTrail is in the middle and the actions of the SDK, the CLI, or the console or even IAM Users and IAM Roles or other services will be in the CloudTrail console.
+We can look in it to inspect and audit what happened.
+And if you want to have all the events for more than 90 days, then we can send them into CloudWatch Logs or we can send them into an S3 buckets.
+Next, let's have a look at CloudTrail events.
+So you have different kinds.
+The first kind is called a management event.
+They represent all the API calls or operations on the resources in your accounts.
+For example, IAM AttachRolePolicy, EC2 create subnet, or even how to create a trail in CloudTrail.
+They are logged by default and you can separate the read events that don't change anything on your resources from the write events that may modify resources.
+Then you have the data events.
+They're not logged by default because they're a high volume operation.
+They're turned on per service and you can have a look at the read and or the writes.
+In terms of services that are concerned, you have Amazon S3 where you get object level information such as get object, put object or delete object.
+You get AWS Lambda where you get for example anytime someone invokes a Lambda function.
+DynamoDB where you get get item, put item and delete item level operations.
+And for Bedrock you get information around agents, knowledge bases and guardrails.
+And finally you have the CloudTrail Insights events.
+So now let's talk about CloudTrail Insights.
+So when we have so many management events across all types of services and so many APIs happening very, very quickly in your account, it can be quite difficult to understand what looks odd, what looks unusual and what doesn't.
+And so this is where CloudTrail Insights comes in.
+So with CloudTrail Insights and you have to enable it and you have to pay for it, it will analyze your events and try to detect unusual activity in your account.
+For example, inaccurate resource provisioning, hitting service limits, burst of AWS IAM actions, gaps in periodic maintenance activity.
+So the way it works is that CloudTrail will analyze what normal management activities look like to create a baseline, and then it will continuously analyze anything that is the right type of event.
+So whenever something is changed or tried to be changed to detect unusual patterns.
+So very simply the management events are going to be continuously analyzed by CloudTrail Insights which will generate Insights events in case something is detected.
+And so these anomalies, so these Insights events will appear in the CloudTrail console.
+They will also be sent to Amazon S3 if you want to, and an EventBridge event.
+So an EventBridge event is going to be generated in case you need to automate on top of these CloudTrail Insights, for example, to send an email.
+So this is the idea behind CloudTrail Insights.
+Finally, let's talk about CloudTrail event retention.
+So events by default are stored for 90 days in CloudTrail and then afterwards they're deleted, but sometimes you may want to have events for longer in case you want to go back to something that happened maybe a year ago for audit purposes.
+And so to keep events beyond this period, what you have to do is that you have to log them to S3.
+So send them to S3, and then you would use Athena to analyze them.
+So very simply all your management events, your data events and your Insights events are going to go into CloudTrail for 90 days, retention period.
+And then you would log those into your S3 buckets for long-term retention.
+And when you're ready to analyze them, you would use the Athena service, which is a serverless service to query data in S3 to find the events that you're interested in about and learn more about them.
+Okay, I hope you liked this lecture, and I will see you in the next lecture.

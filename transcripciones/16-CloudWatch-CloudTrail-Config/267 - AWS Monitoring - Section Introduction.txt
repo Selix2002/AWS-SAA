@@ -1,0 +1,7 @@
+Okay, so we have our application, it's in the cloud, it's running, and your manager calls you at 2am and says, it's not running anymore.
+What happened?
+Well, we've deployed our application, but we forgot to turn on monitoring.
+Monitoring is so important, and it will make sure that your applications are running the right way, such as you can see what's happening with the logs, with the metrics, with tracing, and audit who made what in your AWS infrastructure.
+This section is so important because as a developer, I never deploy an application on AWS without enabling some kind of monitoring.
+I know you're excited to learn about monitoring.
+Let's go.

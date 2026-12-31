@@ -1,0 +1,30 @@
+Now let's talk about the AWS Transfer Family.
+So the idea is that you want to send data in and out of Amazon S3 or EFS but you don't want to use the S3 APIs.
+You don't want to use the EFS network file system.
+You just want to use the FTP protocol.
+In this case, you need to use the Transfer Family service from AWS.
+So it supports three kinds of protocols.
+It supports AWS transfer for FTP.
+So the File Transfer Protocol, FTP.
+FTPS, which is the File Transfer Protocol over SSL, so encrypted form.
+Or SFTP, which is a Secure File Transfer Protocol.
+Now you don't need to be an expert on those.
+Just know that FTP is unencrypted whereas FTPS and SFTP are encrypted in flight.
+Now, the idea is that using the FTP protocol, you can upload to S3 or EFS.
+The Transfer Family is a fully managed infrastructure.
+It's scalable, reliable, and highly available.
+So you don't need to manage at all that capability.
+And in terms of pricing, you're going to pay per provisioned endpoints per hour, plus a fee per gigabyte of data transferred in and out of the Transfer Family.
+You can store and manage the user's credentials for that service within the service.
+Or you can also integrate with existing authentication system, such as Microsoft Active Directory, LDAP, Okta, Amazon Cognito or any custom source.
+The usage of this is obviously to have an FTP interface into Amazon S3 or EFS.
+So as to share files, to share public datasets, to do CRM, ERP, et cetera, et cetera.
+So just a diagram for you to understand.
+The Transfer Family has three flavors and the users can access directly using the endpoint of the FTP or optionally, you can use a DNS called Route 53 to provide your own host name into the FTP service.
+And then the FTP service so the transfer for FTP service will have an IAM role that will be assumed to send or retrieve the files from Amazon S3 or Amazon EFS.
+And this is done transparently.
+You don't have to set many things up.
+And finally, if you wanted to secure the Transfer Family services then you could authenticate your users using an external authentication system such as Active Directory, LDAP or all the things I've just said in the previous slide.
+Okay.
+So that's it, just need to know, this feature as a high level, I hope you liked it.
+And I will see you in the next lecture.
